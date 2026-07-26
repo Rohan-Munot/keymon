@@ -13,6 +13,8 @@ export type ModifierKeys =
   | 'Mod'
   | 'CommandOrControl';
 
+export type CanonicalModifierKeys = 'Control' | 'Shift' | 'Alt' | 'Meta' | 'Mod';
+
 /**
  * Letter keys available for use in keymon.
  */
