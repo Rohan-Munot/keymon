@@ -1,0 +1,164 @@
+/**
+ * Modifier keys available for use in keymon.
+ */
+
+export type ModifierKeys =
+  | 'Control'
+  | 'Ctrl'
+  | 'Shift'
+  | 'Alt'
+  | 'Meta'
+  | 'Command'
+  | 'Cmd'
+  | 'Mod'
+  | 'CommandOrControl';
+
+/**
+ * Letter keys available for use in keymon.
+ */
+
+export type LetterKeys =
+  | 'A'
+  | 'B'
+  | 'C'
+  | 'D'
+  | 'E'
+  | 'F'
+  | 'G'
+  | 'H'
+  | 'I'
+  | 'J'
+  | 'K'
+  | 'L'
+  | 'M'
+  | 'N'
+  | 'O'
+  | 'P'
+  | 'Q'
+  | 'R'
+  | 'S'
+  | 'T'
+  | 'U'
+  | 'V'
+  | 'W'
+  | 'X'
+  | 'Y'
+  | 'Z';
+
+/**
+ * Number keys available for use in keymon.
+ */
+export type NumberKeys =
+  | '0'
+  | '1'
+  | '2'
+  | '3'
+  | '4'
+  | '5'
+  | '6'
+  | '7'
+  | '8'
+  | '9';
+
+/**
+ * Function keys available for use in keymon.
+ */
+export type FunctionKeys =
+  | 'F1'
+  | 'F2'
+  | 'F3'
+  | 'F4'
+  | 'F5'
+  | 'F6'
+  | 'F7'
+  | 'F8'
+  | 'F9'
+  | 'F10'
+  | 'F11'
+  | 'F12';
+
+/**
+ * Navigation keys available for use in keymon.
+ */
+export type NavigationKeys =
+  | 'ArrowUp'
+  | 'ArrowDown'
+  | 'ArrowLeft'
+  | 'ArrowRight'
+  | 'Home'
+  | 'End'
+  | 'PageUp'
+  | 'PageDown';
+
+/**
+ * Action keys available for use in keymon.
+ */
+export type ActionKeys =
+  | 'Enter'
+  | 'Backspace'
+  | 'Escape'
+  | 'Space'
+  | 'Delete'
+  | 'Tab';
+
+/**
+ * Punctuation keys available for use in keymon.
+ */
+export type PunctuationKeys =
+  | '/'
+  | '['
+  | ']'
+  | '\\'
+  | '='
+  | '-'
+  | ','
+  | '.'
+  | ';'
+  | '`';
+
+type NonPunctuationKeys =
+  | NumberKeys
+  | LetterKeys
+  | FunctionKeys
+  | NavigationKeys
+  | ActionKeys;
+
+/**
+ * All available keys for use in keymon.
+ */
+export type Keys = NonPunctuationKeys | PunctuationKeys;
+
+/**
+ * Single Modifier + Key combination
+ */
+type OneModifierKey =
+  | `Control+${Keys}`
+  | `Alt+${Keys}`
+  | `Shift+${NonPunctuationKeys}`
+  | `Meta+${Keys}`
+  | `Mod+${Keys}`;
+
+/**
+ * Two Modifier + Key combination
+ */
+type TwoModifierKey =
+  | `Control+Alt+${Keys}`
+  | `Control+Shift+${NonPunctuationKeys}`
+  | `Control+Meta+${Keys}`
+  | `Alt+Shift+${NonPunctuationKeys}`
+  | `Alt+Meta+${Keys}`
+  | `Meta+Shift+${NonPunctuationKeys}`
+  | `Mod+Alt+${Keys}`
+  | `Mod+Shift+${NonPunctuationKeys}`;
+
+/**
+ * Three Modifier + Key combination
+ */
+type ThreeModifierKey =
+  | `Control+Alt+Shift+${NonPunctuationKeys}`
+  | `Control+Alt+Meta+${Keys}`
+  | `Control+Meta+Shift+${NonPunctuationKeys}`
+  | `Alt+Meta+Shift+${NonPunctuationKeys}`
+  | `Mod+Alt+Shift+${NonPunctuationKeys}`;
+
+export type Keymon = Keys | OneModifierKey | TwoModifierKey | ThreeModifierKey;
