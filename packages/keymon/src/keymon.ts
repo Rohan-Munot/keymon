@@ -13,7 +13,12 @@ export type ModifierKeys =
   | 'Mod'
   | 'CommandOrControl';
 
-export type CanonicalModifierKeys = 'Control' | 'Shift' | 'Alt' | 'Meta' | 'Mod';
+export type CanonicalModifierKeys =
+  | 'Control'
+  | 'Shift'
+  | 'Alt'
+  | 'Meta'
+  | 'Mod';
 
 /**
  * Letter keys available for use in keymon.
@@ -105,6 +110,10 @@ export type ActionKeys =
 
 /**
  * Punctuation keys available for use in keymon.
+ *
+ * Note: Shifted symbols (+, ?, :, etc.) are intentionally excluded.
+ * They are handled at runtime via the SHIFTED_KEY_MAP in utils.ts,
+ * which reverse-maps them to their base key (e.g. + → =).
  */
 export type PunctuationKeys =
   | '/'
@@ -116,7 +125,7 @@ export type PunctuationKeys =
   | ','
   | '.'
   | ';'
-  | '`';
+  | "'";
 
 type NonPunctuationKeys =
   | NumberKeys
@@ -132,6 +141,10 @@ export type Keys = NonPunctuationKeys | PunctuationKeys;
 
 /**
  * Single Modifier + Key combination
+ *
+ * Note: Shift+PunctuationKeys is excluded because event.key returns the
+ * shifted symbol (e.g., Shift+/ → "?") which creates matching issues
+ * across different keyboard layouts.
  */
 type OneModifierKey =
   | `Control+${Keys}`
@@ -142,9 +155,13 @@ type OneModifierKey =
 
 /**
  * Two Modifier + Key combination
+ *
+ * Note: Control+Alt combinations are excluded because the AltGr key on
+ * international keyboards (German, French, Spanish, etc.) is reported by
+ * the browser as Ctrl+Alt, creating false-positive matches. Use Meta+Alt
+ * or Mod+Alt instead.
  */
 type TwoModifierKey =
-  | `Control+Alt+${Keys}`
   | `Control+Shift+${NonPunctuationKeys}`
   | `Control+Meta+${Keys}`
   | `Alt+Shift+${NonPunctuationKeys}`
@@ -155,10 +172,11 @@ type TwoModifierKey =
 
 /**
  * Three Modifier + Key combination
+ *
+ * Note: Any combination involving both Control and Alt is excluded
+ * to avoid AltGr conflicts on international layouts.
  */
 type ThreeModifierKey =
-  | `Control+Alt+Shift+${NonPunctuationKeys}`
-  | `Control+Alt+Meta+${Keys}`
   | `Control+Meta+Shift+${NonPunctuationKeys}`
   | `Alt+Meta+Shift+${NonPunctuationKeys}`
   | `Mod+Alt+Shift+${NonPunctuationKeys}`;

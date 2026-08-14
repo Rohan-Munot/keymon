@@ -15,7 +15,9 @@
     "check-types": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write \"**/*.{ts,tsx,md,json}\"",
-    "format:check": "prettier --check \"**/*.{ts,tsx,md,json}\""
+    "format:check": "prettier --check \"**/*.{ts,tsx,md,json}\"",
+    "test": "vitest run",
+    "test:dev": "vitest"
   },
   "keywords": [
     "hotkey",
@@ -25,6 +27,8 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "typescript": "5.9.2"
+    "happy-dom": "^20.0.3",
+    "typescript": "5.9.2",
+    "vitest": "^4.0.0"
   }
 }
